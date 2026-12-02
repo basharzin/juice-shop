@@ -29,7 +29,12 @@
             ],
             "tsConfig": "src/tsconfig.app.json",
             "assets": [
-              "src/assets"
+              {
+              "glob": "**/*",
+              "input": "src/assets",
+              "output": "/assets/",
+              "ignore": ["**/*.stl"]
+              }
             ],
             "styles": [
               "src/styles.scss",
