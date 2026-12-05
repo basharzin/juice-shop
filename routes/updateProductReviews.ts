@@ -19,8 +19,12 @@ export function updateProductReviews () {
   res.status(400).json({ error: 'Invalid review ID' })
   return
 }
+if (!user?.data?.email) {
+      res.status(401).json({ error:'You must be logged in to edit a review' })
+      return
+    }
     db.reviewsCollection.update( // vuln-code-snippet neutral-line forgedReviewChallenge
-      { _id: reviewId }, // vuln-code-snippet vuln-line noSqlReviewsChallenge forgedReviewChallenge
+      { _id: reviewId, author: user.data.email }, // vuln-code-snippet vuln-line noSqlReviewsChallenge forgedReviewChallenge
       { $set: { message: req.body.message } },
       { multi: false } // vuln-code-snippet vuln-line noSqlReviewsChallenge
     ).then(
