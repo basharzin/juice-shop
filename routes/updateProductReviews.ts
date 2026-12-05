@@ -19,8 +19,12 @@ export function updateProductReviews () {
       res.status(400).json({ error: 'Invalid review ID' })
       return
     }
+    if (!user?.data?.email) {
+      res.status(401).json({ error: 'You must be logged in to edit a review' })
+      return
+    }
     db.reviewsCollection.update(
-      { _id: reviewId, author: user?.data.email },
+      { _id: reviewId, author: user.data.email },
       { $set: { message: req.body.message } },
       { multi: false }
     ).then(
