@@ -69,3 +69,7 @@ variable "efs_encrypted" {
   type        = bool
   default     = true
 }
+variable "tls_certificate_arn" {
+  description = "ARN of the ACM certificate for the HTTPS listener"
+  type        = string
+}
